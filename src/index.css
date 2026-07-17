@@ -287,6 +287,26 @@ select.input {
   background: var(--border);
 }
 
+/* Wallet chips (счета-кошельки в быстром вводе) */
+.wallet-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  background: var(--chip);
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  min-height: 48px;
+  cursor: pointer;
+  flex: none;
+  color: var(--text);
+}
+.wallet-chip.selected {
+  border-color: var(--green-strong);
+  background: var(--green-soft);
+}
+
 /* Category grid */
 .cat-grid {
   display: grid;

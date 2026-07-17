@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Account, Budget, Category, Goal, Transaction } from '../../types'
+import * as calcModule from '../calc'
 import {
   accountBalance,
   accountsById,
@@ -187,6 +188,25 @@ describe('capitalSeries', () => {
     expect(s[1].value).toBe(1500)
     expect(s[2].value).toBe(1500) // 900 ₽ ушло, пришло 10 $ × 90 = 900 ₽
     expect(s[3].value).toBe(1500)
+  })
+})
+
+describe('frequentExpenses', () => {
+  it('groups by category+amount+account, needs 2+ hits, sorts by count', () => {
+    const { frequentExpenses } = calcModule
+    const txs = [
+      tx({ type: 'expense', date: '2026-07-01', accountId: 'a', amount: 300, categoryId: 'cafe' }),
+      tx({ type: 'expense', date: '2026-07-02', accountId: 'a', amount: 300, categoryId: 'cafe' }),
+      tx({ type: 'expense', date: '2026-07-03', accountId: 'a', amount: 300, categoryId: 'cafe' }),
+      tx({ type: 'expense', date: '2026-07-02', accountId: 'a', amount: 52, categoryId: 'metro' }),
+      tx({ type: 'expense', date: '2026-07-03', accountId: 'a', amount: 52, categoryId: 'metro' }),
+      tx({ type: 'expense', date: '2026-07-04', accountId: 'a', amount: 999, categoryId: 'other' }),
+      tx({ type: 'expense', date: '2026-01-01', accountId: 'a', amount: 52, categoryId: 'metro' }),
+    ]
+    const f = frequentExpenses(txs, '2026-05-01')
+    expect(f).toHaveLength(2)
+    expect(f[0]).toMatchObject({ categoryId: 'cafe', amount: 300, count: 3 })
+    expect(f[1]).toMatchObject({ categoryId: 'metro', amount: 52, count: 2 })
   })
 })
 

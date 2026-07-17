@@ -20,11 +20,16 @@ function Shell() {
   const { t, settings } = useApp()
   const [screen, setScreen] = useState<Screen>('home')
   const [qa, setQa] = useState<{ open: boolean; edit?: Transaction | null; presetType?: TxType }>({ open: false })
+  const [accNewSignal, setAccNewSignal] = useState(0)
 
   if (!settings.onboarded) return <Onboarding />
 
   const openTx = (tx: Transaction) => setQa({ open: true, edit: tx })
   const openAdd = (presetType?: TxType) => setQa({ open: true, presetType })
+  const openNewAccount = () => {
+    setScreen('accounts')
+    setAccNewSignal((s) => s + 1)
+  }
 
   const tabForBar: TabKey = screen === 'settings' || screen === 'categories' ? 'more' : screen
 
@@ -40,9 +45,17 @@ function Shell() {
         </button>
       )}
 
-      {screen === 'home' && <Dashboard goTab={setScreen} onOpenTx={openTx} onOpenSettings={() => setScreen('settings')} />}
-      {screen === 'transactions' && <Transactions onOpenTx={openTx} />}
-      {screen === 'accounts' && <Accounts onTransfer={() => openAdd('transfer')} />}
+      {screen === 'home' && (
+        <Dashboard
+          goTab={setScreen}
+          onOpenTx={openTx}
+          onOpenSettings={() => setScreen('settings')}
+          onAdd={() => openAdd()}
+          onAddAccount={openNewAccount}
+        />
+      )}
+      {screen === 'transactions' && <Transactions onOpenTx={openTx} onAdd={() => openAdd()} />}
+      {screen === 'accounts' && <Accounts onTransfer={() => openAdd('transfer')} openNewSignal={accNewSignal} />}
       {screen === 'budget' && <Budgets />}
       {screen === 'goals' && <Goals />}
       {screen === 'reports' && <Reports />}

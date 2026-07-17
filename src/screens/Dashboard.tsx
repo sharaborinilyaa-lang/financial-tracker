@@ -25,10 +25,14 @@ export function Dashboard({
   goTab,
   onOpenTx,
   onOpenSettings,
+  onAdd,
+  onAddAccount,
 }: {
   goTab: (t: TabKey) => void
   onOpenTx: (tx: Transaction) => void
   onOpenSettings: () => void
+  onAdd: () => void
+  onAddAccount: () => void
 }) {
   const { t, settings, locale } = useApp()
   const accounts = useAccounts()
@@ -113,7 +117,11 @@ export function Dashboard({
         </button>
       )}
 
-      <section className="card" style={{ padding: 18 }}>
+      <button
+        className="card"
+        onClick={() => goTab('budget')}
+        style={{ padding: 18, textAlign: 'left', cursor: 'pointer', width: '100%' }}
+      >
         <div className="section-label">{t('dash.freeToday')}</div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '6px 0' }}>
           <span style={{ fontSize: 38, fontWeight: 900, color: STATUS_COLOR[ft.status] }}>
@@ -122,9 +130,9 @@ export function Dashboard({
           <span style={{ fontSize: 26 }}>{STATUS_EMOJI[ft.status]}</span>
         </div>
         <div style={{ color: 'var(--muted)', fontWeight: 700, fontSize: 13.5 }}>
-          {ft.status === 'none' ? t('dash.canSpend.noBudget') : t(`dash.canSpend.${ft.status}`)}
+          {ft.status === 'none' ? t('dash.canSpend.noBudget') + ' →' : t(`dash.canSpend.${ft.status}`)}
         </div>
-      </section>
+      </button>
 
       <div style={{ display: 'flex', gap: 10 }}>
         <div className="pill" style={{ background: 'var(--green-soft)', color: 'var(--green-strong)', flex: 1, display: 'flex', justifyContent: 'space-between' }}>
@@ -171,6 +179,14 @@ export function Dashboard({
               </div>
             </div>
           ))}
+          <button
+            className="card"
+            onClick={onAddAccount}
+            style={{ padding: 14, minWidth: 96, flex: 'none', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4, color: 'var(--green-strong)' }}
+          >
+            <span style={{ fontSize: 26, fontWeight: 900 }}>＋</span>
+            <span style={{ fontWeight: 800, fontSize: 12.5 }}>{t('dash.newAcc')}</span>
+          </button>
         </div>
       </section>
 
@@ -211,9 +227,13 @@ export function Dashboard({
           </button>
         </div>
         {recent.length === 0 ? (
-          <div className="card" style={{ padding: 18, color: 'var(--muted)', fontWeight: 700, textAlign: 'center' }}>
+          <button
+            className="card"
+            onClick={onAdd}
+            style={{ padding: 18, color: 'var(--muted)', fontWeight: 700, textAlign: 'center', width: '100%', cursor: 'pointer' }}
+          >
             {t('dash.emptyTx')}
-          </div>
+          </button>
         ) : (
           recent.map((tx) => <TxRow key={tx.id} tx={tx} accounts={accs} categories={catMap} onClick={() => onOpenTx(tx)} />)
         )}

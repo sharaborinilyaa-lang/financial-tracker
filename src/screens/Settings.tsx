@@ -5,7 +5,7 @@ import { useTransactions } from '../state/hooks'
 import type { Language, ModuleKey, Theme } from '../types'
 import { clearAllData, exportBackupToFile, importBackupFromFile, backupReminderDue } from '../lib/backup'
 
-const ALL_MODULES: ModuleKey[] = ['budget', 'accounts', 'goals', 'reports']
+const ALL_MODULES: ModuleKey[] = ['accounts', 'budget', 'goals', 'reports']
 
 export function SettingsScreen({ onOpenCategories }: { onOpenCategories: () => void }) {
   const { t, settings, updateSettings, locale } = useApp()

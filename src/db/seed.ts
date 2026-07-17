@@ -7,7 +7,7 @@ export function defaultSettings(): Settings {
     theme: 'system',
     language: 'ru',
     userName: 'Илья',
-    enabledTabs: ['budget', 'accounts', 'goals', 'reports'],
+    enabledTabs: ['accounts', 'budget', 'goals', 'reports'],
     onboarded: false,
   }
 }

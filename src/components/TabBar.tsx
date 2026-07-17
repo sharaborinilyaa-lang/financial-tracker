@@ -11,6 +11,9 @@ export const MODULE_ICONS: Record<ModuleKey, typeof ChartPie> = {
   reports: ChartLine,
 }
 
+/** Канонический порядок модулей: определяет, кто займёт третий слот таб-бара. */
+export const MODULE_ORDER: ModuleKey[] = ['accounts', 'budget', 'goals', 'reports']
+
 export function TabBar({
   tab,
   onTab,
@@ -21,7 +24,7 @@ export function TabBar({
   onAdd: () => void
 }) {
   const { t, settings } = useApp()
-  const third = settings.enabledTabs[0] as ModuleKey | undefined
+  const third = MODULE_ORDER.find((m) => settings.enabledTabs.includes(m))
   const ThirdIcon = third ? MODULE_ICONS[third] : null
 
   const item = (key: TabKey, Icon: typeof House, label: string) => (

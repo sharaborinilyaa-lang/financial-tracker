@@ -8,7 +8,7 @@ import { accountsById } from '../lib/calc'
 import { toRUB, fmtMoney } from '../lib/money'
 import { addDays, todayStr } from '../lib/dates'
 
-export function Transactions({ onOpenTx }: { onOpenTx: (tx: Transaction) => void }) {
+export function Transactions({ onOpenTx, onAdd }: { onOpenTx: (tx: Transaction) => void; onAdd: () => void }) {
   const { t, settings, locale } = useApp()
   const txs = useTransactions()
   const accounts = useAccounts()
@@ -55,9 +55,13 @@ export function Transactions({ onOpenTx }: { onOpenTx: (tx: Transaction) => void
     <div className="screen">
       <h1 style={{ fontSize: 24, fontWeight: 900, marginBottom: 12 }}>{t('tx.title')}</h1>
       {groups.length === 0 && (
-        <div className="card" style={{ padding: 24, color: 'var(--muted)', fontWeight: 700, textAlign: 'center' }}>
+        <button
+          className="card"
+          onClick={onAdd}
+          style={{ padding: 24, color: 'var(--muted)', fontWeight: 700, textAlign: 'center', width: '100%', cursor: 'pointer' }}
+        >
           {t('tx.empty')}
-        </div>
+        </button>
       )}
       {groups.map(([date, list]) => {
         const net = dayNet(list)

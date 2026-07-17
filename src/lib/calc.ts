@@ -168,6 +168,38 @@ export function capitalSeries(
   return series
 }
 
+export interface FrequentExpense {
+  categoryId: string
+  accountId: string
+  amount: number
+  count: number
+  lastDate: string
+}
+
+/** Частые операции: одинаковые (категория + сумма + счёт) расходы за период, минимум 2 раза. */
+export function frequentExpenses(
+  txs: Transaction[],
+  sinceDate: string,
+  limit = 4,
+): FrequentExpense[] {
+  const map = new Map<string, FrequentExpense>()
+  for (const t of txs) {
+    if (t.type !== 'expense' || !t.categoryId || t.date < sinceDate) continue
+    const key = `${t.categoryId}|${t.amount}|${t.accountId}`
+    const cur = map.get(key)
+    if (cur) {
+      cur.count += 1
+      if (t.date > cur.lastDate) cur.lastDate = t.date
+    } else {
+      map.set(key, { categoryId: t.categoryId, accountId: t.accountId, amount: t.amount, count: 1, lastDate: t.date })
+    }
+  }
+  return [...map.values()]
+    .filter((f) => f.count >= 2)
+    .sort((a, b) => b.count - a.count || (a.lastDate < b.lastDate ? 1 : -1))
+    .slice(0, limit)
+}
+
 export function pctChange(from: number, to: number): number | null {
   if (from === 0) return null
   return round2(((to - from) / Math.abs(from)) * 100)

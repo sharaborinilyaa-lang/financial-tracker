@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { ArrowLeftRight, Plus } from 'lucide-react'
 import { db, uid } from '../db/db'
 import { useApp } from '../state/AppContext'
@@ -12,11 +12,15 @@ import { fmtMoney } from '../lib/money'
 const TYPES: AccountType[] = ['cash', 'card', 'bank', 'savings', 'investment']
 const COLORS = ['#FFE3B3', '#BFE4FF', '#E3D9FF', '#FFD9E0', '#C9F2D9', '#FFF3B3', '#C9E9EE', '#E4E2DC']
 
-export function Accounts({ onTransfer }: { onTransfer: () => void }) {
+export function Accounts({ onTransfer, openNewSignal }: { onTransfer: () => void; openNewSignal?: number }) {
   const { t, settings } = useApp()
   const accounts = useAccounts()
   const txs = useTransactions()
   const [editing, setEditing] = useState<Account | 'new' | null>(null)
+
+  useEffect(() => {
+    if (openNewSignal) setEditing('new')
+  }, [openNewSignal])
 
   const capital = useMemo(() => totalCapitalRUB(accounts, txs, settings.exchangeRate), [accounts, txs, settings.exchangeRate])
   const active = accounts.filter((a) => !a.archived)
